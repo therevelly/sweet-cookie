@@ -1,0 +1,3033 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <title>Sweet Cookie - Menu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- MODERN SHARP FONT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* LIGHTER GRAY THEME */
+        --bg-gray: #e4e4e2;
+        --bg-gray-dark: #d2d2d0;
+
+        --dark-brown: #34241c;
+        --chocolate: #5a3929;
+        --chocolate-dark: #3f281d;
+        --chocolate-soft: #765443;
+
+        --cream: #f7f5f1;
+        --off-white: #fcfbf9;
+
+        --gray-text: #666665;
+        --gray-line: rgba(52, 36, 28, 0.1);
+
+        --menu-glass: rgba(250, 249, 247, 0.72);
+        --card-glass: rgba(250, 249, 247, 0.78);
+
+        --shadow: rgba(52, 36, 28, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        background: radial-gradient(
+          circle at 50% 25%,
+          #f1f0ee 0%,
+          #e3e3e1 48%,
+          #d2d2d0 100%
+        );
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        min-height: 100vh;
+
+        font-family: "Manrope", sans-serif;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+      }
+
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* =====================================================
+         MOBILE APP
+      ===================================================== */
+
+      .mobile-container {
+        width: 100%;
+        max-width: 390px;
+
+        height: 100vh;
+        max-height: 844px;
+
+        position: relative;
+        overflow: hidden;
+
+        border-radius: 36px;
+
+        box-shadow: 0 20px 50px rgba(52, 36, 28, 0.2);
+
+        background: var(--bg-gray);
+
+        isolation: isolate;
+      }
+
+      .mobile-container::before {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background-image: url("cookie/download (94).jfif");
+
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+
+        filter: grayscale(45%) saturate(40%);
+
+        opacity: 0.36;
+
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .mobile-container::after {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          135deg,
+          rgba(250, 249, 247, 0.58),
+          rgba(218, 217, 214, 0.38)
+        );
+
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* =====================================================
+         BASE PAGE
+      ===================================================== */
+
+      .screen-page {
+        width: 100%;
+        height: 100%;
+
+        position: absolute;
+        inset: 0;
+
+        background: rgba(235, 235, 233, 0.18);
+
+        z-index: 1;
+
+        transition:
+          transform 0.25s ease,
+          opacity 0.18s ease;
+      }
+
+      /* =====================================================
+         WELCOME
+      ===================================================== */
+
+      #welcome-screen {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        padding: 40px 30px;
+
+        opacity: 1;
+        transform: translateY(0);
+
+        pointer-events: auto;
+
+        text-align: center;
+      }
+
+      #welcome-screen.hide-up {
+        opacity: 0;
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+
+      .top-spacer {
+        display: none;
+      }
+
+      .center-content {
+        z-index: 2;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 100%;
+
+        gap: 28px;
+      }
+
+      .hero-content {
+        text-align: center;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .brand-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 54px;
+        font-weight: 800;
+
+        line-height: 0.9;
+
+        letter-spacing: -3px;
+
+        text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .brand-tagline {
+        color: var(--dark-brown);
+
+        opacity: 0.62;
+
+        font-size: 10px;
+        font-weight: 600;
+
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+
+        margin-top: 18px;
+      }
+
+      .welcome-cookie {
+        width: 155px;
+        height: 155px;
+
+        object-fit: contain;
+
+        margin: 2px 0 2px;
+
+        filter: drop-shadow(0 18px 18px rgba(52, 36, 28, 0.2));
+
+        animation: welcomeCookieFloat 4s ease-in-out infinite;
+      }
+
+      @keyframes welcomeCookieFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-1deg);
+        }
+
+        50% {
+          transform: translateY(-7px) rotate(1deg);
+        }
+      }
+
+      .welcome-line {
+        width: 32px;
+        height: 1px;
+
+        background: var(--chocolate);
+
+        opacity: 0.35;
+
+        margin-top: -3px;
+      }
+
+      .see-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 12px 24px;
+        border-radius: 999px;
+
+        background: rgba(255, 255, 255, 0.24);
+        border: 1px solid #34241c;
+
+        color: #34241c;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        box-shadow: 0 6px 20px rgba(52, 36, 28, 0.08);
+
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .see-menu:hover {
+        color: #f4f2ee;
+        background: #34241c;
+        border-color: #34241c;
+        transform: translateY(-2px);
+      }
+
+      .see-menu:active {
+        transform: scale(0.96);
+      }
+
+      /* =====================================================
+         MENU
+      ===================================================== */
+
+      #menu-screen {
+        display: flex;
+        flex-direction: column;
+
+        padding: 0 0 24px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        opacity: 0;
+        pointer-events: none;
+
+        transform: translateY(12px);
+
+        transition:
+          opacity 0.15s ease,
+          transform 0.18s ease;
+
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #menu-screen.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* =====================================================
+         MENU HEADER
+      ===================================================== */
+
+      .menu-header {
+        width: 90%;
+
+        margin: 25px auto;
+
+        padding: 15px 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(248, 247, 244, 0.72);
+
+        backdrop-filter: blur(24px) saturate(120%);
+        -webkit-backdrop-filter: blur(24px) saturate(120%);
+
+        border-radius: 100px;
+
+        position: sticky;
+
+        top: 20px;
+
+        z-index: 100;
+
+        box-shadow:
+          0 10px 28px rgba(52, 36, 28, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .logo-centered {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 20px;
+        font-weight: 800;
+
+        letter-spacing: -0.5px;
+
+        transform: translateY(-2px);
+      }
+
+      /* =====================================================
+         CART / MENU BUTTON
+      ===================================================== */
+
+      .cart-btn-wrapper {
+        position: absolute;
+
+        right: 15px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cart-btn {
+        position: relative;
+
+        width: 40px;
+        height: 40px;
+
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        cursor: pointer;
+
+        color: var(--dark-brown);
+
+        background: rgba(255, 255, 255, 0.28);
+
+        border: 1px solid rgba(255, 255, 255, 0.55);
+
+        border-radius: 50%;
+
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 4px 12px rgba(52, 36, 28, 0.06);
+
+        transition:
+          transform 0.12s ease,
+          background 0.12s ease;
+      }
+
+      .cart-btn:hover {
+        color: var(--dark-brown);
+        transform: none;
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .cart-btn:active {
+        transform: scale(0.86);
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .bag-icon {
+        width: 24px;
+        height: 26px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.7;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        transition: transform 0.12s ease;
+      }
+
+      .cart-btn:active .bag-icon {
+        transform: scale(0.92);
+      }
+
+      .cart-count {
+        position: absolute;
+
+        top: -3px;
+        right: -3px;
+
+        background: var(--chocolate);
+
+        color: var(--cream);
+
+        font-size: 9px;
+        font-weight: 800;
+
+        min-width: 17px;
+        height: 17px;
+
+        padding: 0 4px;
+
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 2px solid rgba(250, 249, 247, 0.85);
+
+        transition: transform 0.15s ease;
+      }
+
+      .cart-count.bump {
+        animation: countBump 0.25s ease;
+      }
+
+      @keyframes countBump {
+        50% {
+          transform: scale(1.3);
+        }
+      }
+
+      /* =====================================================
+         COOKIE SLIDER
+      ===================================================== */
+
+      .cards-slider {
+        display: flex;
+
+        gap: 18px;
+
+        padding: 62px 60px 45px;
+
+        overflow-x: auto;
+        overflow-y: visible;
+
+        scroll-snap-type: x mandatory;
+
+        scroll-behavior: smooth;
+
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        touch-action: pan-x;
+
+        -webkit-overflow-scrolling: touch;
+
+        user-select: none;
+        -webkit-user-select: none;
+
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cards-slider > * {
+        flex-shrink: 0;
+      }
+
+      .cards-slider::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* =====================================================
+         COOKIE CARD
+      ===================================================== */
+
+      .cookie-card {
+        width: 270px;
+        min-width: 270px;
+        max-width: 270px;
+
+        min-height: 310px;
+
+        scroll-snap-align: center;
+
+        background: rgba(249, 248, 245, 0.8);
+
+        backdrop-filter: blur(15px) saturate(110%);
+        -webkit-backdrop-filter: blur(15px) saturate(110%);
+
+        border-radius: 32px;
+
+        padding: 0 20px 18px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        position: relative;
+
+        margin-top: 35px;
+
+        box-shadow:
+          0 12px 28px rgba(52, 36, 28, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .cookie-card:hover {
+        transform: translateY(-4px);
+
+        box-shadow:
+          0 17px 32px rgba(52, 36, 28, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      /* =====================================================
+         FLOATING COOKIE
+      ===================================================== */
+
+      .floating-cookie-wrapper {
+        width: 155px;
+        height: 155px;
+
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        margin: -75px auto 40px;
+
+        position: relative;
+
+        background: transparent;
+
+        border: none;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+
+        filter: drop-shadow(0 12px 16px rgba(52, 36, 28, 0.2));
+      }
+
+      .floating-cookie-img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+
+        border-radius: 0;
+
+        background: transparent;
+
+        pointer-events: none;
+
+        transform: scale(1.08);
+
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .cookie-card:hover .floating-cookie-img {
+        transform: scale(1.14) rotate(2deg);
+      }
+
+      /* =====================================================
+         CARD TEXT
+      ===================================================== */
+
+      .cookie-card > div:nth-of-type(2) {
+        padding-top: 2px;
+
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cookie-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 20px;
+        font-weight: 800;
+
+        line-height: 1.15;
+
+        letter-spacing: -0.7px;
+
+        margin-bottom: 8px;
+      }
+
+      .cookie-desc {
+        color: var(--dark-brown);
+
+        opacity: 0.7;
+
+        font-size: 12px;
+        font-weight: 500;
+
+        line-height: 1.45;
+
+        margin-bottom: 14px;
+
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .card-footer {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        width: 100%;
+
+        margin-top: auto;
+      }
+
+      .cookie-price {
+        color: var(--chocolate);
+
+        font-weight: 800;
+
+        font-size: 17px;
+
+        letter-spacing: -0.3px;
+      }
+
+      /* =====================================================
+         ADD BUTTON
+      ===================================================== */
+
+      .add-btn {
+        width: 34px;
+        height: 34px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0;
+
+        background: none;
+
+        border: none;
+
+        color: var(--dark-brown);
+
+        cursor: pointer;
+
+        transition:
+          color 0.15s ease,
+          transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        touch-action: manipulation;
+      }
+
+      .add-btn svg {
+        width: 23px;
+        height: 23px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.7;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        transition:
+          transform 0.15s ease,
+          stroke-width 0.15s ease;
+      }
+
+      .add-btn:hover {
+        color: var(--chocolate);
+        transform: translateY(-1px);
+      }
+
+      .add-btn:hover svg {
+        transform: scale(1.08);
+        stroke-width: 2;
+      }
+
+      .add-btn:active {
+        transform: scale(0.82);
+      }
+
+      /* =====================================================
+         CART OVERLAY
+      ===================================================== */
+
+      .cart-overlay {
+        position: absolute;
+
+        inset: 0;
+
+        background: rgba(52, 36, 28, 0.14);
+
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+
+        z-index: 300;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition: opacity 0.08s ease;
+      }
+
+      .cart-overlay.open {
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+      }
+
+      .cart-sheet {
+        position: absolute;
+
+        left: 0;
+        bottom: 0;
+
+        width: 100%;
+
+        height: 72%;
+
+        background: rgba(249, 248, 245, 0.98);
+
+        backdrop-filter: blur(25px) saturate(120%);
+        -webkit-backdrop-filter: blur(25px) saturate(120%);
+
+        border-radius: 30px 30px 0 0;
+
+        border: 1px solid rgba(255, 255, 255, 0.85);
+
+        box-shadow:
+          0 -12px 35px rgba(52, 36, 28, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+        transform: translateY(105%);
+
+        transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        display: flex;
+
+        flex-direction: column;
+
+        overflow: hidden;
+      }
+
+      .cart-overlay.open .cart-sheet {
+        transform: translateY(0);
+      }
+
+      .cart-sheet-header {
+        padding: 18px 22px 14px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-shrink: 0;
+      }
+
+      .cart-sheet-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 23px;
+        font-weight: 800;
+
+        letter-spacing: -0.8px;
+      }
+
+      .cart-sheet-subtitle {
+        color: var(--dark-brown);
+
+        opacity: 0.5;
+
+        font-size: 10px;
+        font-weight: 500;
+
+        margin-top: 2px;
+      }
+
+      .close-cart,
+      .close-delivery {
+        width: 34px;
+        height: 34px;
+
+        border: none;
+
+        background: rgba(52, 36, 28, 0.06);
+
+        border-radius: 50%;
+
+        color: var(--dark-brown);
+
+        font-size: 20px;
+
+        line-height: 1;
+
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .close-cart:hover,
+      .close-delivery:hover {
+        background: rgba(90, 57, 41, 0.1);
+
+        transform: rotate(8deg);
+      }
+
+      .cart-items {
+        flex: 1;
+
+        overflow-y: auto;
+
+        padding: 4px 20px 20px;
+
+        scrollbar-width: none;
+      }
+
+      .cart-items::-webkit-scrollbar {
+        display: none;
+      }
+
+      .empty-cart {
+        height: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        text-align: center;
+
+        color: var(--dark-brown);
+      }
+
+      .empty-cart-icon {
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-bottom: 12px;
+
+        color: var(--chocolate);
+
+        opacity: 0.7;
+      }
+
+      .empty-cart-icon svg {
+        width: 38px;
+        height: 38px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.5;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .empty-cart h3 {
+        font-family: "Manrope", sans-serif;
+
+        font-size: 18px;
+        font-weight: 800;
+
+        letter-spacing: -0.5px;
+
+        margin-bottom: 4px;
+      }
+
+      .empty-cart p {
+        font-size: 11px;
+        font-weight: 500;
+
+        opacity: 0.5;
+      }
+
+      .cart-item {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        padding: 10px 0;
+
+        border-bottom: 1px solid rgba(52, 36, 28, 0.07);
+      }
+
+      .cart-item-image {
+        width: 58px;
+        height: 58px;
+
+        border-radius: 50%;
+
+        object-fit: cover;
+
+        border: 3px solid white;
+
+        box-shadow: 0 5px 12px rgba(52, 36, 28, 0.1);
+
+        flex-shrink: 0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+
+        min-width: 0;
+      }
+
+      .cart-item-name {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 14px;
+        font-weight: 800;
+
+        letter-spacing: -0.3px;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+      }
+
+      .cart-item-price {
+        color: var(--chocolate);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-top: 2px;
+      }
+
+      .quantity-controls {
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+      }
+
+      .qty-btn {
+        width: 27px;
+        height: 27px;
+
+        border: none;
+
+        background: rgba(52, 36, 28, 0.06);
+
+        color: var(--dark-brown);
+
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 16px;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.12s ease,
+          background 0.12s ease;
+      }
+
+      .qty-btn:hover {
+        background: rgba(90, 57, 41, 0.1);
+      }
+
+      .qty-btn:active {
+        transform: scale(0.85);
+      }
+
+      .qty-number {
+        min-width: 14px;
+
+        text-align: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+        color: var(--dark-brown);
+      }
+
+      .cart-footer {
+        flex-shrink: 0;
+
+        padding: 15px 20px 22px;
+
+        border-top: 1px solid rgba(52, 36, 28, 0.07);
+
+        background: rgba(255, 255, 255, 0.34);
+      }
+
+      .cart-total-row {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 12px;
+      }
+
+      .cart-total-label {
+        color: var(--dark-brown);
+
+        font-size: 13px;
+
+        font-weight: 700;
+      }
+
+      .cart-total {
+        color: var(--chocolate);
+
+        font-family: "Manrope", sans-serif;
+
+        font-size: 20px;
+        font-weight: 800;
+
+        letter-spacing: -0.6px;
+      }
+
+      .checkout-btn {
+        width: auto;
+
+        min-width: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        margin-left: auto;
+
+        padding: 10px 17px;
+
+        border: none;
+
+        border-radius: 12px;
+
+        background: linear-gradient(
+          135deg,
+          var(--chocolate),
+          var(--chocolate-dark)
+        );
+
+        color: white;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        box-shadow: 0 6px 14px rgba(63, 40, 29, 0.16);
+
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .checkout-btn:hover {
+        transform: translateY(-1px);
+
+        box-shadow: 0 8px 18px rgba(63, 40, 29, 0.22);
+      }
+
+      .checkout-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* =====================================================
+         DELIVERY
+      ===================================================== */
+
+      .delivery-overlay {
+        position: absolute;
+
+        inset: 0;
+
+        background: rgba(52, 36, 28, 0.15);
+
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+
+        z-index: 500;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition: opacity 0.08s ease;
+      }
+
+      .delivery-overlay.open {
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+      }
+
+      .delivery-sheet {
+        position: absolute;
+
+        left: 0;
+        bottom: 0;
+
+        width: 100%;
+        height: 92%;
+
+        background: rgba(249, 248, 245, 0.98);
+
+        backdrop-filter: blur(25px) saturate(120%);
+        -webkit-backdrop-filter: blur(25px) saturate(120%);
+
+        border-radius: 30px 30px 0 0;
+
+        box-shadow:
+          0 -12px 35px rgba(52, 36, 28, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+        transform: translateY(105%);
+
+        transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        display: flex;
+
+        flex-direction: column;
+
+        overflow: hidden;
+      }
+
+      .delivery-overlay.open .delivery-sheet {
+        transform: translateY(0);
+      }
+
+      .delivery-header {
+        padding: 18px 20px 12px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-shrink: 0;
+      }
+
+      .delivery-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 22px;
+        font-weight: 800;
+
+        letter-spacing: -0.8px;
+      }
+
+      .delivery-subtitle {
+        color: var(--dark-brown);
+
+        opacity: 0.5;
+
+        font-size: 10px;
+
+        font-weight: 500;
+
+        margin-top: 2px;
+      }
+
+      .delivery-content {
+        flex: 1;
+
+        overflow-y: auto;
+
+        padding: 4px 20px 25px;
+
+        scrollbar-width: none;
+      }
+
+      .delivery-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .form-section-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--chocolate);
+
+        font-size: 15px;
+        font-weight: 800;
+
+        letter-spacing: -0.4px;
+
+        margin: 12px 0 10px;
+      }
+
+      .form-group {
+        margin-bottom: 11px;
+      }
+
+      .form-label {
+        display: block;
+
+        color: var(--dark-brown);
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+      }
+
+      .form-label span {
+        color: var(--chocolate);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+
+        border: 1px solid rgba(52, 36, 28, 0.1);
+
+        background: rgba(255, 255, 255, 0.68);
+
+        color: var(--dark-brown);
+
+        border-radius: 12px;
+
+        padding: 11px 12px;
+
+        outline: none;
+
+        font-size: 11px;
+        font-weight: 500;
+
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: rgba(90, 57, 41, 0.5);
+
+        box-shadow: 0 0 0 3px rgba(90, 57, 41, 0.06);
+      }
+
+      .form-textarea {
+        min-height: 70px;
+
+        resize: none;
+      }
+
+      .form-row {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 9px;
+      }
+
+      .delivery-options {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 9px;
+      }
+
+      .delivery-option {
+        position: relative;
+      }
+
+      .delivery-option input {
+        position: absolute;
+
+        opacity: 0;
+
+        pointer-events: none;
+      }
+
+      .delivery-option label {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        min-height: 72px;
+
+        padding: 9px;
+
+        text-align: center;
+
+        border: 1px solid rgba(52, 36, 28, 0.1);
+
+        border-radius: 14px;
+
+        background: rgba(255, 255, 255, 0.58);
+
+        cursor: pointer;
+
+        color: var(--dark-brown);
+
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease,
+          transform 0.12s ease;
+      }
+
+      .delivery-option label:active {
+        transform: scale(0.97);
+      }
+
+      .delivery-option input:checked + label {
+        border-color: var(--chocolate);
+
+        background: rgba(90, 57, 41, 0.07);
+
+        box-shadow: 0 5px 14px rgba(90, 57, 41, 0.06);
+      }
+
+      .delivery-option-icon {
+        width: 23px;
+        height: 23px;
+
+        margin-bottom: 5px;
+
+        color: var(--chocolate);
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+      }
+
+      .delivery-option-icon svg {
+        width: 21px;
+        height: 21px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.5;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .delivery-option-title {
+        font-size: 10px;
+
+        font-weight: 800;
+      }
+
+      .delivery-option-desc {
+        font-size: 8px;
+
+        font-weight: 500;
+
+        opacity: 0.55;
+
+        margin-top: 2px;
+      }
+
+      .order-summary {
+        margin-top: 16px;
+
+        padding: 14px;
+
+        border-radius: 16px;
+
+        background: rgba(255, 255, 255, 0.6);
+
+        border: 1px solid rgba(255, 255, 255, 0.82);
+      }
+
+      .summary-title {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 15px;
+        font-weight: 800;
+
+        letter-spacing: -0.4px;
+
+        margin-bottom: 8px;
+      }
+
+      .summary-items {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        max-height: 100px;
+
+        overflow-y: auto;
+      }
+
+      .summary-item {
+        display: flex;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        color: var(--dark-brown);
+
+        font-size: 9px;
+        font-weight: 500;
+      }
+
+      .summary-item-name {
+        flex: 1;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+      }
+
+      .summary-divider {
+        height: 1px;
+
+        background: rgba(52, 36, 28, 0.07);
+
+        margin: 9px 0;
+      }
+
+      .summary-row {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        font-size: 10px;
+
+        color: var(--dark-brown);
+
+        margin-top: 5px;
+      }
+
+      .summary-row.total {
+        color: var(--chocolate);
+
+        font-family: "Manrope", sans-serif;
+
+        font-size: 17px;
+        font-weight: 800;
+
+        letter-spacing: -0.4px;
+
+        margin-top: 8px;
+      }
+
+      .confirm-order-btn {
+        width: auto;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        margin: 14px 0 0 auto;
+
+        padding: 10px 17px;
+
+        border: none;
+
+        border-radius: 12px;
+
+        background: linear-gradient(
+          135deg,
+          var(--chocolate),
+          var(--chocolate-dark)
+        );
+
+        color: white;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        box-shadow: 0 6px 14px rgba(63, 40, 29, 0.16);
+
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .confirm-order-btn:hover {
+        transform: translateY(-1px);
+
+        box-shadow: 0 8px 18px rgba(63, 40, 29, 0.22);
+      }
+
+      .confirm-order-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* =====================================================
+         SUCCESS
+      ===================================================== */
+
+      .order-success {
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 20;
+
+        background: rgba(249, 248, 245, 0.98);
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 30px;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition: opacity 0.12s ease;
+      }
+
+      .order-success.show {
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+      }
+
+      .success-icon {
+        width: 70px;
+        height: 70px;
+
+        border-radius: 50%;
+
+        background: rgba(90, 57, 41, 0.09);
+
+        color: var(--chocolate);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        margin-bottom: 15px;
+      }
+
+      .success-icon svg {
+        width: 32px;
+        height: 32px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.7;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .order-success h2 {
+        font-family: "Manrope", sans-serif;
+
+        color: var(--dark-brown);
+
+        font-size: 25px;
+        font-weight: 800;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 7px;
+      }
+
+      .order-success p {
+        color: var(--dark-brown);
+
+        opacity: 0.65;
+
+        font-size: 11px;
+        font-weight: 500;
+
+        line-height: 1.5;
+
+        max-width: 280px;
+      }
+
+      .success-close {
+        margin-top: 20px;
+
+        border: none;
+
+        border-radius: 12px;
+
+        padding: 10px 22px;
+
+        background: var(--chocolate);
+
+        color: white;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+      }
+
+      /* =====================================================
+         DESKTOP DRAG
+      ===================================================== */
+
+      @media (min-width: 600px) {
+        .cards-slider {
+          cursor: grab;
+        }
+
+        .cards-slider.dragging {
+          cursor: grabbing;
+
+          scroll-behavior: auto;
+
+          scroll-snap-type: none;
+        }
+
+        .cards-slider.dragging * {
+          pointer-events: none;
+        }
+      }
+
+      /* =====================================================
+         SMALL SCREENS
+      ===================================================== */
+
+      @media (max-width: 360px) {
+        .cookie-card {
+          width: 260px;
+          min-width: 260px;
+          max-width: 260px;
+        }
+
+        .floating-cookie-wrapper {
+          width: 145px;
+          height: 145px;
+
+          margin-top: -70px;
+
+          margin-bottom: 10px;
+        }
+
+        .brand-title {
+          font-size: 48px;
+          letter-spacing: -2.6px;
+        }
+
+        .welcome-cookie {
+          width: 140px;
+          height: 140px;
+        }
+
+        .cart-sheet {
+          height: 76%;
+        }
+
+        .delivery-sheet {
+          height: 94%;
+        }
+      }
+
+      /* =====================================================
+         REDUCE MOTION
+      ===================================================== */
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="mobile-container">
+      <div id="welcome-screen" class="screen-page">
+        <div class="center-content">
+          <div class="hero-content">
+            <h1 class="brand-title">Sweet</h1>
+            <h1 class="brand-title">Cookie</h1>
+
+            <p class="brand-tagline">Let's pack your box</p>
+          </div>
+
+          <div class="welcome-line"></div>
+
+          <button class="see-menu" id="enterMenuBtn" type="button">
+            See Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="menu-screen" class="screen-page">
+        <div class="menu-header">
+          <div class="logo-centered">Sweet Cookie</div>
+
+          <div class="cart-btn-wrapper">
+            <button
+              class="cart-btn"
+              id="cartButton"
+              type="button"
+              aria-label="Shopping bag"
+            >
+              <svg
+                class="bag-icon"
+                viewBox="0 0 24 26"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 8.5h16l-1 14H5l-1-14Z" />
+                <path d="M8 8.5V6a4 4 0 0 1 8 0v2.5" />
+              </svg>
+
+              <span class="cart-count" id="cartCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cards-slider" id="cardsSlider">
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - chocolate chips.png"
+                alt="Classic Choco Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Classic Choco</h3>
+              <p class="cookie-desc">
+                Soft vanilla cookie with milk chocolate chunks.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">250 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Classic Choco"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - bueno.png"
+                alt="Kinder Bueno Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Kinder Bueno</h3>
+              <p class="cookie-desc">
+                Hazelnut-filled cookie topped with Kinder Bueno.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">350 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Kinder Bueno"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - salted caramel.png"
+                alt="Salted Caramel Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Salted Caramel</h3>
+              <p class="cookie-desc">
+                Gooey caramel center with a touch of sea salt.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">330 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Salted Caramel"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - red velvet white chips.png"
+                alt="Red Velvet Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Red Velvet</h3>
+              <p class="cookie-desc">
+                Soft cocoa cookie with creamy white chocolate.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">320 DZD</span>
+
+              <button class="add-btn" type="button" aria-label="Add Red Velvet">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - Cookies & Cream Cookie.png"
+                alt="Cookies and Cream Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Cookies & Cream</h3>
+              <p class="cookie-desc">
+                Vanilla cookie with Oreo crumbs and white chocolate.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">330 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Cookies and Cream"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - matcha white chips.png"
+                alt="Matcha Bliss Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Matcha Bliss</h3>
+              <p class="cookie-desc">
+                Matcha cookie with sweet white chocolate chunks.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">350 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Matcha Bliss"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - pecan chocolate.png"
+                alt="Pecan Crunch Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Pecan Crunch</h3>
+              <p class="cookie-desc">
+                Roasted pecans with rich dark chocolate chunks.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">350 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Pecan Crunch"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - Nutrition _ Crumbl.png"
+                alt="Pink Dream Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Pink Dream</h3>
+              <p class="cookie-desc">
+                Soft strawberry cookie with white chocolate pieces.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">300 DZD</span>
+
+              <button class="add-btn" type="button" aria-label="Add Pink Dream">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cookie-card">
+            <div class="floating-cookie-wrapper">
+              <img
+                class="floating-cookie-img"
+                src="cookie/Untitled Project - Brownie Batter Cookie.png"
+                alt="Brownie Batter Cookie"
+                draggable="false"
+              />
+            </div>
+
+            <div>
+              <h3 class="cookie-title">Brownie Batter</h3>
+              <p class="cookie-desc">
+                Double-chocolate cookie with a fudgy center.
+              </p>
+            </div>
+
+            <div class="card-footer">
+              <span class="cookie-price">330 DZD</span>
+
+              <button
+                class="add-btn"
+                type="button"
+                aria-label="Add Brownie Batter"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CART -->
+
+      <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sheet">
+          <div class="cart-sheet-header">
+            <div>
+              <h2 class="cart-sheet-title">Your Box</h2>
+              <p class="cart-sheet-subtitle" id="cartSubtitle">
+                0 cookies selected
+              </p>
+            </div>
+
+            <button
+              class="close-cart"
+              id="closeCart"
+              type="button"
+              aria-label="Close cart"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+              <div class="empty-cart-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 8.5h16l-1 11H5l-1-11Z"></path>
+                  <path d="M8 8.5V6a4 4 0 0 1 8 0v2.5"></path>
+                </svg>
+              </div>
+
+              <h3>Your box is empty</h3>
+              <p>Add some cookies to get started.</p>
+            </div>
+          </div>
+
+          <div class="cart-footer">
+            <div class="cart-total-row">
+              <span class="cart-total-label">Total</span>
+              <span class="cart-total" id="cartTotal">0 DZD</span>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn" type="button">
+              Continue →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY -->
+
+      <div class="delivery-overlay" id="deliveryOverlay">
+        <div class="delivery-sheet">
+          <div class="delivery-header">
+            <div>
+              <h2 class="delivery-title">Delivery Details</h2>
+              <p class="delivery-subtitle">
+                Tell us where to send your cookies.
+              </p>
+            </div>
+
+            <button
+              class="close-delivery"
+              id="closeDelivery"
+              type="button"
+              aria-label="Close delivery form"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="delivery-content">
+            <h3 class="form-section-title">Your information</h3>
+
+            <div class="form-group">
+              <label class="form-label" for="customerName">
+                Full name <span>*</span>
+              </label>
+
+              <input
+                class="form-input"
+                id="customerName"
+                type="text"
+                placeholder="e.g. Sara Benali"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">
+                Phone number <span>*</span>
+              </label>
+
+              <input
+                class="form-input"
+                id="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="05 / 06 / 07 XX XX XX XX"
+                autocomplete="tel"
+              />
+            </div>
+
+            <h3 class="form-section-title">Delivery location</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="wilaya">
+                  Wilaya <span>*</span>
+                </label>
+
+                <select class="form-select" id="wilaya">
+                  <option value="">Select</option>
+                  <option>Adrar</option>
+                  <option>Chlef</option>
+                  <option>Laghouat</option>
+                  <option>Oum El Bouaghi</option>
+                  <option>Batna</option>
+                  <option>Béjaïa</option>
+                  <option>Biskra</option>
+                  <option>Béchar</option>
+                  <option>Blida</option>
+                  <option>Bouira</option>
+                  <option>Tamanrasset</option>
+                  <option>Tébessa</option>
+                  <option>Tlemcen</option>
+                  <option>Tiaret</option>
+                  <option>Tizi Ouzou</option>
+                  <option>Alger</option>
+                  <option>Djelfa</option>
+                  <option>Jijel</option>
+                  <option>Sétif</option>
+                  <option>Saïda</option>
+                  <option>Skikda</option>
+                  <option>Sidi Bel Abbès</option>
+                  <option>Annaba</option>
+                  <option>Guelma</option>
+                  <option>Constantine</option>
+                  <option>Médéa</option>
+                  <option>Mostaganem</option>
+                  <option>M'Sila</option>
+                  <option>Mascara</option>
+                  <option>Ouargla</option>
+                  <option>Oran</option>
+                  <option>El Bayadh</option>
+                  <option>Illizi</option>
+                  <option>Bordj Bou Arréridj</option>
+                  <option>Boumerdès</option>
+                  <option>El Tarf</option>
+                  <option>Tindouf</option>
+                  <option>Tissemsilt</option>
+                  <option>El Oued</option>
+                  <option>Khenchela</option>
+                  <option>Souk Ahras</option>
+                  <option>Tipaza</option>
+                  <option>Mila</option>
+                  <option>Aïn Defla</option>
+                  <option>Naâma</option>
+                  <option>Aïn Témouchent</option>
+                  <option>Ghardaïa</option>
+                  <option>Relizane</option>
+                  <option>Timimoun</option>
+                  <option>Bordj Badji Mokhtar</option>
+                  <option>Ouled Djellal</option>
+                  <option>Béni Abbès</option>
+                  <option>In Salah</option>
+                  <option>In Guezzam</option>
+                  <option>Touggourt</option>
+                  <option>Djanet</option>
+                  <option>El M'Ghair</option>
+                  <option>El Meniaa</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="commune">
+                  Commune <span>*</span>
+                </label>
+
+                <input
+                  class="form-input"
+                  id="commune"
+                  type="text"
+                  placeholder="Commune"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address">
+                Address / delivery point <span>*</span>
+              </label>
+
+              <input
+                class="form-input"
+                id="address"
+                type="text"
+                placeholder="Street, building, neighborhood..."
+                autocomplete="street-address"
+              />
+            </div>
+
+            <h3 class="form-section-title">Delivery method</h3>
+
+            <div class="delivery-options">
+              <div class="delivery-option">
+                <input
+                  type="radio"
+                  id="homeDelivery"
+                  name="deliveryMethod"
+                  value="Home delivery"
+                  checked
+                />
+
+                <label for="homeDelivery">
+                  <span class="delivery-option-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 10.5 12 3l9 7.5"></path>
+                      <path d="M5 9.5V21h14V9.5"></path>
+                      <path d="M9 21v-7h6v7"></path>
+                    </svg>
+                  </span>
+
+                  <span class="delivery-option-title"> Home delivery </span>
+
+                  <span class="delivery-option-desc"> To your address </span>
+                </label>
+              </div>
+
+              <div class="delivery-option">
+                <input
+                  type="radio"
+                  id="pickup"
+                  name="deliveryMethod"
+                  value="Pickup"
+                />
+
+                <label for="pickup">
+                  <span class="delivery-option-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 7h16v13H4z"></path>
+                      <path d="M4 7l2-4h12l2 4"></path>
+                      <path d="M8 11h8"></path>
+                    </svg>
+                  </span>
+
+                  <span class="delivery-option-title"> Pickup </span>
+
+                  <span class="delivery-option-desc"> Collect your order </span>
+                </label>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">Payment</h3>
+
+            <div class="delivery-option">
+              <input
+                type="radio"
+                id="cashOnDelivery"
+                name="paymentMethod"
+                value="Cash on delivery"
+                checked
+              />
+
+              <label
+                for="cashOnDelivery"
+                style="
+                  min-height: 58px;
+                  flex-direction: row;
+                  gap: 10px;
+                  justify-content: flex-start;
+                  text-align: left;
+                "
+              >
+                <span class="delivery-option-icon" style="margin-bottom: 0">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                    <path d="M7 10h.01"></path>
+                    <path d="M17 14h.01"></path>
+                    <circle cx="12" cy="12" r="2.5"></circle>
+                  </svg>
+                </span>
+
+                <span>
+                  <span class="delivery-option-title"> Cash on delivery </span>
+
+                  <span class="delivery-option-desc" style="display: block">
+                    Pay when you receive your order
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 12px">
+              <label class="form-label" for="notes"> Delivery notes </label>
+
+              <textarea
+                class="form-textarea"
+                id="notes"
+                placeholder="Anything the delivery person should know? Gate, floor, landmark..."
+              ></textarea>
+            </div>
+
+            <div class="order-summary">
+              <h3 class="summary-title">Your order</h3>
+
+              <div class="summary-items" id="summaryItems"></div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-row">
+                <span>Cookies</span>
+                <span id="summarySubtotal">0 DZD</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Delivery</span>
+                <span id="summaryDelivery">Calculated</span>
+              </div>
+
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summaryTotal">0 DZD</span>
+              </div>
+            </div>
+
+            <button
+              class="confirm-order-btn"
+              id="confirmOrderBtn"
+              type="button"
+            >
+              Confirm Order →
+            </button>
+          </div>
+
+          <div class="order-success" id="orderSuccess">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6"></path>
+              </svg>
+            </div>
+
+            <h2>Order received!</h2>
+
+            <p id="successText">
+              Thank you! We'll contact you shortly to confirm your order and
+              delivery details.
+            </p>
+
+            <button class="success-close" id="successClose" type="button">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const menuScreen = document.getElementById("menu-screen");
+      const enterMenuBtn = document.getElementById("enterMenuBtn");
+
+      const cartButton = document.getElementById("cartButton");
+      const cartOverlay = document.getElementById("cartOverlay");
+      const closeCart = document.getElementById("closeCart");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      const deliveryOverlay = document.getElementById("deliveryOverlay");
+      const closeDelivery = document.getElementById("closeDelivery");
+
+      const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+
+      const successClose = document.getElementById("successClose");
+
+      const orderSuccess = document.getElementById("orderSuccess");
+
+      const slider = document.getElementById("cardsSlider");
+
+      function openMenu() {
+        welcomeScreen.classList.add("hide-up");
+        menuScreen.classList.add("active");
+      }
+
+      function openWelcome() {
+        welcomeScreen.classList.remove("hide-up");
+        menuScreen.classList.remove("active");
+      }
+
+      enterMenuBtn.addEventListener("click", openMenu);
+
+      let cart = [];
+
+      function getCookieData(card) {
+        const image = card.querySelector(".floating-cookie-img");
+        const title = card.querySelector(".cookie-title");
+        const price = card.querySelector(".cookie-price");
+
+        return {
+          id: title.textContent.trim(),
+          name: title.textContent.trim(),
+          price: parseInt(price.textContent.replace(/\D/g, ""), 10),
+          image: image.getAttribute("src"),
+        };
+      }
+
+      function addToCart(cookie) {
+        const existing = cart.find((item) => item.id === cookie.id);
+
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({
+            ...cookie,
+            quantity: 1,
+          });
+        }
+
+        updateCart();
+
+        const cards = document.querySelectorAll(".cookie-card");
+
+        cards.forEach((card) => {
+          const title = card.querySelector(".cookie-title");
+
+          if (title && title.textContent.trim() === cookie.name) {
+            const button = card.querySelector(".add-btn");
+
+            button.style.transform = "scale(0.75)";
+
+            setTimeout(() => {
+              button.style.transform = "";
+            }, 150);
+          }
+        });
+
+        const count = document.getElementById("cartCount");
+
+        count.classList.remove("bump");
+
+        void count.offsetWidth;
+
+        count.classList.add("bump");
+      }
+
+      function decreaseQuantity(id) {
+        const item = cart.find((cookie) => cookie.id === id);
+
+        if (!item) return;
+
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+          cart = cart.filter((cookie) => cookie.id !== id);
+        }
+
+        updateCart();
+      }
+
+      function increaseQuantity(id) {
+        const item = cart.find((cookie) => cookie.id === id);
+
+        if (!item) return;
+
+        item.quantity++;
+
+        updateCart();
+      }
+
+      function getCartTotal() {
+        return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      }
+
+      function getCartQuantity() {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function updateCart() {
+        const cartItems = document.getElementById("cartItems");
+        const cartCount = document.getElementById("cartCount");
+        const cartTotal = document.getElementById("cartTotal");
+        const cartSubtitle = document.getElementById("cartSubtitle");
+
+        const totalQuantity = getCartQuantity();
+        const totalPrice = getCartTotal();
+
+        cartCount.textContent = totalQuantity;
+
+        cartSubtitle.textContent = `${totalQuantity} ${
+          totalQuantity === 1 ? "cookie" : "cookies"
+        } selected`;
+
+        cartTotal.textContent = `${totalPrice.toLocaleString()} DZD`;
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <div class="empty-cart-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 8.5h16l-1 11H5l-1-11Z"></path>
+                  <path d="M8 8.5V6a4 4 0 0 1 8 0v2.5"></path>
+                </svg>
+              </div>
+
+              <h3>Your box is empty</h3>
+
+              <p>Add some cookies to get started.</p>
+            </div>
+          `;
+
+          return;
+        }
+
+        cartItems.innerHTML = cart
+          .map(
+            (item) => `
+              <div class="cart-item">
+
+                <img
+                  class="cart-item-image"
+                  src="${item.image}"
+                  alt="${item.name}"
+                  draggable="false"
+                >
+
+                <div class="cart-item-info">
+
+                  <div class="cart-item-name">
+                    ${item.name}
+                  </div>
+
+                  <div class="cart-item-price">
+                    ${item.price.toLocaleString()} DZD
+                  </div>
+
+                </div>
+
+                <div class="quantity-controls">
+
+                  <button
+                    class="qty-btn"
+                    type="button"
+                    data-action="decrease"
+                    data-id="${encodeURIComponent(item.id)}"
+                  >
+                    −
+                  </button>
+
+                  <span class="qty-number">
+                    ${item.quantity}
+                  </span>
+
+                  <button
+                    class="qty-btn"
+                    type="button"
+                    data-action="increase"
+                    data-id="${encodeURIComponent(item.id)}"
+                  >
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+            `,
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("cartItems")
+        .addEventListener("click", (event) => {
+          const button = event.target.closest(".qty-btn");
+
+          if (!button) return;
+
+          const id = decodeURIComponent(button.dataset.id);
+
+          if (button.dataset.action === "increase") {
+            increaseQuantity(id);
+          }
+
+          if (button.dataset.action === "decrease") {
+            decreaseQuantity(id);
+          }
+        });
+
+      document.querySelectorAll(".cookie-card").forEach((card) => {
+        const addButton = card.querySelector(".add-btn");
+
+        addButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const cookie = getCookieData(card);
+
+          addToCart(cookie);
+        });
+      });
+
+      cartButton.addEventListener("click", () => {
+        cartOverlay.classList.add("open");
+      });
+
+      function closeCartSheet() {
+        cartOverlay.classList.remove("open");
+      }
+
+      closeCart.addEventListener("click", closeCartSheet);
+
+      cartOverlay.addEventListener("click", (event) => {
+        if (event.target === cartOverlay) {
+          closeCartSheet();
+        }
+      });
+
+      checkoutBtn.addEventListener("click", () => {
+        if (cart.length === 0) {
+          alert("Your box is empty. Add at least one cookie first.");
+          return;
+        }
+
+        updateDeliverySummary();
+
+        cartOverlay.classList.remove("open");
+
+        requestAnimationFrame(() => {
+          deliveryOverlay.classList.add("open");
+        });
+      });
+
+      function closeDeliverySheet() {
+        deliveryOverlay.classList.remove("open");
+      }
+
+      closeDelivery.addEventListener("click", closeDeliverySheet);
+
+      deliveryOverlay.addEventListener("click", (event) => {
+        if (event.target === deliveryOverlay) {
+          closeDeliverySheet();
+        }
+      });
+
+      function getDeliveryFee() {
+        const method = document.querySelector(
+          'input[name="deliveryMethod"]:checked',
+        )?.value;
+
+        if (method === "Pickup") {
+          return 0;
+        }
+
+        return 500;
+      }
+
+      function updateDeliverySummary() {
+        const summaryItems = document.getElementById("summaryItems");
+        const summarySubtotal = document.getElementById("summarySubtotal");
+        const summaryDelivery = document.getElementById("summaryDelivery");
+        const summaryTotal = document.getElementById("summaryTotal");
+
+        const subtotal = getCartTotal();
+        const deliveryFee = getDeliveryFee();
+        const total = subtotal + deliveryFee;
+
+        summaryItems.innerHTML = cart
+          .map(
+            (item) => `
+              <div class="summary-item">
+
+                <span class="summary-item-name">
+                  ${item.name} × ${item.quantity}
+                </span>
+
+                <span>
+                  ${(item.price * item.quantity).toLocaleString()}
+                  DZD
+                </span>
+
+              </div>
+            `,
+          )
+          .join("");
+
+        summarySubtotal.textContent = `${subtotal.toLocaleString()} DZD`;
+
+        summaryDelivery.textContent =
+          deliveryFee === 0 ? "Free" : `${deliveryFee.toLocaleString()} DZD`;
+
+        summaryTotal.textContent = `${total.toLocaleString()} DZD`;
+      }
+
+      document
+        .querySelectorAll('input[name="deliveryMethod"]')
+        .forEach((input) => {
+          input.addEventListener("change", updateDeliverySummary);
+        });
+
+      function isValidAlgerianPhone(phone) {
+        const cleaned = phone.replace(/\s/g, "").replace(/-/g, "");
+
+        return /^(0)(5|6|7)\d{8}$/.test(cleaned);
+      }
+
+      confirmOrderBtn.addEventListener("click", () => {
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const wilaya = document.getElementById("wilaya").value.trim();
+        const commune = document.getElementById("commune").value.trim();
+        const address = document.getElementById("address").value.trim();
+
+        const method = document.querySelector(
+          'input[name="deliveryMethod"]:checked',
+        )?.value;
+
+        if (!name) {
+          alert("Please enter your full name.");
+          document.getElementById("customerName").focus();
+          return;
+        }
+
+        if (!phone) {
+          alert("Please enter your phone number.");
+          document.getElementById("phone").focus();
+          return;
+        }
+
+        if (!isValidAlgerianPhone(phone)) {
+          alert(
+            "Please enter a valid Algerian phone number starting with 05, 06 or 07.",
+          );
+
+          document.getElementById("phone").focus();
+
+          return;
+        }
+
+        if (!wilaya) {
+          alert("Please select your Wilaya.");
+          document.getElementById("wilaya").focus();
+          return;
+        }
+
+        if (!commune) {
+          alert("Please enter your commune.");
+          document.getElementById("commune").focus();
+          return;
+        }
+
+        if (method === "Home delivery" && !address) {
+          alert("Please enter your delivery address.");
+          document.getElementById("address").focus();
+          return;
+        }
+
+        const orderNumber = "SC-" + Date.now().toString().slice(-6);
+
+        const total = getCartTotal() + getDeliveryFee();
+
+        document.getElementById("successText").innerHTML = `
+          Order
+          <strong>${orderNumber}</strong>
+          has been received.
+
+          <br><br>
+
+          Total:
+          <strong>
+            ${total.toLocaleString()} DZD
+          </strong>
+
+          <br>
+
+          ${method === "Pickup" ? "Pickup order" : "Home delivery"}
+
+          <br><br>
+
+          We'll contact you on
+          <strong>${phone}</strong>
+          to confirm the order.
+        `;
+
+        orderSuccess.classList.add("show");
+      });
+
+      successClose.addEventListener("click", () => {
+        orderSuccess.classList.remove("show");
+
+        deliveryOverlay.classList.remove("open");
+
+        cart = [];
+
+        updateCart();
+
+        document.getElementById("customerName").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("wilaya").value = "";
+        document.getElementById("commune").value = "";
+        document.getElementById("address").value = "";
+        document.getElementById("notes").value = "";
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") {
+          return;
+        }
+
+        if (deliveryOverlay.classList.contains("open")) {
+          closeDeliverySheet();
+          return;
+        }
+
+        if (cartOverlay.classList.contains("open")) {
+          closeCartSheet();
+        }
+      });
+
+      let isDragging = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      slider.addEventListener("mousedown", (event) => {
+        if (event.target.closest("button")) {
+          return;
+        }
+
+        isDragging = true;
+
+        slider.classList.add("dragging");
+
+        startX = event.pageX - slider.offsetLeft;
+
+        startScrollLeft = slider.scrollLeft;
+      });
+
+      slider.addEventListener("mouseleave", () => {
+        isDragging = false;
+
+        slider.classList.remove("dragging");
+      });
+
+      slider.addEventListener("mouseup", () => {
+        isDragging = false;
+
+        slider.classList.remove("dragging");
+      });
+
+      slider.addEventListener("mousemove", (event) => {
+        if (!isDragging) return;
+
+        event.preventDefault();
+
+        const currentX = event.pageX - slider.offsetLeft;
+
+        const distance = (currentX - startX) * 1.15;
+
+        slider.scrollLeft = startScrollLeft - distance;
+      });
+
+      document
+        .querySelectorAll(".floating-cookie-img, .welcome-cookie")
+        .forEach((img) => {
+          img.addEventListener("dragstart", (event) => {
+            event.preventDefault();
+          });
+        });
+
+      updateCart();
+    </script>
+  </body>
+</html>
