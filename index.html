@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -68,6 +69,7 @@
         align-items: center;
 
         min-height: 100vh;
+        min-height: 100dvh;
 
         font-family: "Manrope", sans-serif;
       }
@@ -92,7 +94,10 @@
         max-width: 390px;
 
         height: 100vh;
+        height: 100dvh;
+
         max-height: 844px;
+        max-height: 100dvh;
 
         position: relative;
         overflow: hidden;
@@ -912,6 +917,8 @@
       .cart-items {
         flex: 1;
 
+        min-height: 0;
+
         overflow-y: auto;
 
         padding: 4px 20px 20px;
@@ -1102,7 +1109,13 @@
       .cart-footer {
         flex-shrink: 0;
 
+        position: relative;
+
+        z-index: 5;
+
         padding: 15px 20px 22px;
+
+        padding-bottom: max(22px, env(safe-area-inset-bottom));
 
         border-top: 1px solid rgba(52, 36, 28, 0.07);
 
@@ -1294,11 +1307,17 @@
       .delivery-content {
         flex: 1;
 
+        min-height: 0;
+
         overflow-y: auto;
 
         padding: 4px 20px 25px;
 
+        padding-bottom: 30px;
+
         scrollbar-width: none;
+
+        -webkit-overflow-scrolling: touch;
       }
 
       .delivery-content::-webkit-scrollbar {
@@ -1779,6 +1798,31 @@
       }
 
       /* =====================================================
+         MOBILE VIEWPORT FIX
+      ===================================================== */
+
+      @media (max-width: 599px) {
+        .mobile-container {
+          height: 100vh;
+          height: 100dvh;
+
+          max-height: 100dvh;
+
+          border-radius: 0;
+        }
+
+        .cart-sheet {
+          height: 72%;
+          max-height: 72dvh;
+        }
+
+        .delivery-sheet {
+          height: 92%;
+          max-height: 92dvh;
+        }
+      }
+
+      /* =====================================================
          SMALL SCREENS
       ===================================================== */
 
@@ -1795,7 +1839,10 @@
 
           margin-top: -70px;
 
-          margin-bottom: 10px;
+          /* FIX:
+             Keep the same visual breathing room as the web version.
+             The old 10px pushed the title/description too far upward. */
+          margin-bottom: 40px;
         }
 
         .brand-title {
@@ -1810,10 +1857,12 @@
 
         .cart-sheet {
           height: 76%;
+          max-height: 76dvh;
         }
 
         .delivery-sheet {
           height: 94%;
+          max-height: 94dvh;
         }
       }
 
@@ -3031,3 +3080,4 @@
     </script>
   </body>
 </html>
+
